@@ -113,7 +113,22 @@ footer{background:#111;color:#bbb;text-align:center;padding:24px;font-size:14px}
 
 <footer>© 2026 KFM Poultry Farm, Busiika. Local Birds | Eggs | Chicks | Manure</footer>
 <a class="float" href="https://wa.me/256772684742">💬</a>
-
+<button id="installBtn" style="display:none;position:fixed;left:16px;bottom:16px;z-index:9999;background:#1a7a2e;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.3)">📲 Install KFM App</button>
+<script>
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBtn").style.display = "block";
+});
+document.getElementById("installBtn").onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById("installBtn").style.display = "none";
+};
+</script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
@@ -121,3 +136,4 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
+
